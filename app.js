@@ -1,10 +1,18 @@
 // index.js
 require("dotenv").config();
 const express = require("express");
+import cors from "cors";
+
 const app = express();
 
 // Middleware
 app.use(express.json());
+
+app.use(cors({
+  origin: "*", // Allow all origins
+  methods: ["GET", "POST", "PUT", "DELETE"], // Allowed methods
+  allowedHeaders: ["Content-Type", "Authorization"], // Allowed headers
+}));
 
 // Basic route
 app.get("/", (req, res) => {
